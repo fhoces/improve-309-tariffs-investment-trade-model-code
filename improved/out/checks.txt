@@ -1,0 +1,28 @@
+PASS	steady state residual	4.4e-16
+PASS	imports / GDP near 15 percent (Section 4)	0.147
+PASS	end-use shares near one third (Section 4)	0.337 0.304 0.359
+PASS	inventories near 1.5 months (Section 4)	1.37
+PASS	model investment equals data I* (Figure 8)	max gap 4.3e-07
+PASS	model Q_21 equals the dollar path (Figure 8)	max gap 3.7e-07
+PASS	tariff path tc = log(1 + 0.8 x deviation)	max gap 0.0e+00
+PASS	tariff path tm = log(1 + 0.8 x deviation)	max gap 0.0e+00
+PASS	tariff path tI = log(1 + 0.8 x deviation)	max gap 0.0e+00
+PASS	Census tariff rates value-weighted (Appendix A)	max gap 0.0e+00
+PASS	contributions add up (imports)	max gap 8.9e-16
+PASS	contributions add up (gdp)	max gap 1.0e-06
+PASS	contributions add up (Q21)	max gap 1.0e-06
+PASS	main number = total minus MEI at 2025Q4	-15.548
+PASS	horizon 800 gives the same main number	gap 4.1e-13
+PASS	price index of c is the share-weighted price (page 18)	max gap 1.8e-12
+PASS	10 percent consumption tariff: CPI up roughly 0.6 on impact (page 19)	0.56
+PASS	price index of I is the share-weighted price (page 18)	max gap 6.7e-12
+PASS	imports = weighted end uses (tariff)	max gap 5.2e-07
+PASS	imports = weighted end uses (mei)	max gap 2.5e-07
+PASS	imports = weighted end uses (uip)	max gap 9.0e-07
+PASS	imports = weighted end uses (total)	max gap 3.4e-07
+PASS	tariff_tc lowers imports_c at 2025Q4	-24.32
+PASS	tariff_tm lowers imports_m at 2025Q4	-5.04
+PASS	tariff_tI lowers imports_I at 2025Q4	-9.91
+PASS	tariff lowers gdp at 2025Q4	-0.44
+MISS	imports 2025Q4 without MEI vs -10 (Figure 10, abstract)	-15.548 against -10
+MISS	GDP 2025Q4 tariffs alone vs -0.7 (Section 6.2)	-0.435 against -0.7

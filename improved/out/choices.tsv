@@ -1,0 +1,20 @@
+choice	default	alternative(s)	place in the paper	why
+bond holding cost phi_B	0.01	0.001, 0.1 (diagnostic grid)	eq. 18, D.4, D.35; not in Table 1	not printed; round value set before any run
+utilization curvature iota_1	1.0	0.5, 5 (diagnostic grid)	D.17, D.39; not in Table 1	not printed; round value set before any run; iota_0 from u = 1
+tariff series	author's public files, commit of 10 Aug 2026	our build from Census HS6 data per Appendix A	Appendix A, Figure 2, Figure 8	paper names no file; this version follows the Section 2 levels
+investment series and counterpart	equipment + IPP; model fixed investment (second check)	with the change in inventories; model fixed plus inventory investment (first version, switch)	Appendix A text, Figure 8 (data line)	the series without inventories reproduces the data line of Figure 8; with inventories it gives 7.1 in 2025Q1 against about 1.9
+tariff anticipation	path 2025Q1-2026Q1 known in 2025Q1, then decay 0.95	none	eq. 20, Section 6	reading of eq. 20 as news up to four quarters ahead
+MEI and UIP shocks	surprises each quarter 2025Q1-2026Q1, exactly matching investment and the dollar	none	Section 6	as described; two targets, two shocks
+UIP shock entry	(1 + phi_B (B - b_bar)) times xi_UIP	printed D.4 form (switch)	D.4	printed form has no first-order effect
+wage elasticity eps_w	6	none	Table 1 (slope about 0.01 with kappa_w = 500)	not printed; implied by the slope
+RoW home bias	omega_21 = (n1/n2) omega_12	none	Table 1 gives U.S. values only	balanced steady-state trade
+steady-state bonds b_bar	0	none	eq. 18	balanced steady-state trade
+inventory cost units	gamma_s on Is/Is_ss - 1	levels (switch, diagnostic)	eq. 11-12, D.23, Figures 4 and 7	units of Is not given; levels comes close to Figure 7 but triples the materials-tariff GDP response of Figure 4; neither reading fits both
+domestic demand conditions	full cost minimisation: home purchases enter Psi_ij (second check)	as printed for a general source j (first version, switch)	eq. 3, D.7, D.8, page 18, Figure 4	without the term the CPI is not the share-weighted price index the paper writes on page 18; CPI response 0.13 against about 0.6
+return on capital	D.5 as printed (no utilization cost term)	none	D.5, D.17	as printed
+Taylor rule inflation	four-quarter domestic inflation	none	eq. 16, D.40	as printed
+steady-state tariff	zero	none	Section 6 (deviations from 2024Q4)	shocks are deviations
+tariff scaling	0.8	none	footnote 5, Appendix A	printed
+data vintage	ALFRED 2026-08-01	none	paper dated August 2026	release in force when the paper appeared
+imports concept	real goods imports C12 + Is12 + I12	none	eq. 2, D.37	model has no services
+GDP concept	Y - sum of materials used	none	eq. 17, D.39	printed

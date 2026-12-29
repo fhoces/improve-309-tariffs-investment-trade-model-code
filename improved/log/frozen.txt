@@ -1,0 +1,107 @@
+FROZEN NOTE, study 309: "Tariffs, Investment, and the Missing Trade Collapse" (Ferrante, Prestipino, Raffo, Waugh),
+NBER Working Paper 35630, August 2026. Written before any run of the shock filtering or decomposition.
+Clock (from `date`): Tue Dec 29 12:08:41 PST 2026
+
+ROUTE AND LEVEL
+- The model is written out in full (Section 3, Appendix D.1; Table 1; shock design in Section 6, eq. 20; data in
+  Appendix A). Two values are not printed anywhere in the paper: the bond holding cost phi_i (eq. 18, D.4, D.35)
+  and the utilization cost curvature iota_1 (D.17, D.39). They are inputs of stated steps (precedents 1892, 3485):
+  level 4, mark "our code of the model; two parameter values and the commercial series not printed".
+  Any number our code produces is a diagnostic, not a match. The two values are not tuned toward any figure.
+
+MAIN NUMBER
+- Aggregate imports at 2025Q4 without the MEI (investment boom) contribution, i.e. total model response minus the
+  MEI contribution = tariff + UIP contributions, percent deviation from steady state (Figure 10, PDF page 25;
+  Section 6.1: "nearly 10 percent by the end of 2025"; abstract: "imports would have fallen by 10 percent").
+  Target: -10 percent.
+- Model counterpart of imports: real U.S. imports X_12 = C_12 + Is_12 + I_12 (eq. 2, D.37 quantities), 100 x log
+  deviation from steady state.
+- Match rule (for the diagnostic only): within 4 percent in levels and the same direction; AND, when the number
+  has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed
+  digits. Both conditions hold together. Target printed in digits (abstract "10 percent"): -10 must lie in
+  [-10.4, -9.6] and round to -10.
+- Runner-up: GDP at 2025Q4, tariff contribution alone (Section 6.2: "GDP declines by about 0.7 percent"; Figure 12,
+  top row). Model GDP = Y_1 - sum_j Mtilde_1j (eq. 17, D.39), 100 x log deviation. Target -0.7; same rule:
+  in [-0.728, -0.672] and rounds to -0.7. Side diagnostic, reported only: GDP with tariffs + UIP (the abstract's
+  "absent the investment boom" wording).
+
+INPUTS (addresses and sha256 in inputs/SOURCES.tsv)
+- Tariffs by end use (Figure 8 targets; Appendix A "Effective tariff rates"). Frozen first: TARIFF_SOURCE =
+  "author_repo": the quarterly files consumption_goods_quarterly.csv, intermediate_goods_quarterly.csv,
+  capital_goods_quarterly.csv of the public repository tradewartracker/trade-by-enduse (one author's), commit
+  06bb7757 of 10 August 2026 (the version current when the paper appeared). Column "tariff" (percent, duties over
+  imports for consumption value). Reason: the paper describes this construction from Census customs data and
+  Section 2 gives levels ("about 13 percentage points (to roughly 18 percent)", "about 9", "about 6") that this
+  version follows; its 2025Q2 consumption rate, 15.01, equals the article chart quoted in the score.
+  Second (reported after the result, diagnostic): TARIFF_SOURCE = "census": our build from Census HS6 monthly
+  data (api.census.gov, timeseries/intltrade/imports/hs, CON_VAL_MO and CAL_DUT_MO, 2024-10 to 2026-03) per
+  Appendix A as printed: HS2022 -> HS2017 by the UN correlation table (first listed target; unmatched left
+  unclassified), HS2017 -> BEC5 end use (UN file of 8 Nov 2018, first category of a dual code), value-weighted
+  rate = sum of duties / sum of values by quarter and category. No HS chapters excluded (the paper names none;
+  the author's repository excludes chapters 27, 71, 98, 99). 4.4 percent of value is unclassified.
+  Transformation: deviation from 2024Q4 in percentage points, times 0.8 (footnote 5, Appendix A); model
+  log tau_t = log(1 + 0.8 * deviation / 100); steady-state tau = 1.
+- Investment I* (Appendix A "Investment"): ALFRED vintage 2026-08-01 (release in force when the paper appeared;
+  includes data to 2026Q2), Y033RX1Q020SBEA (real equipment, billions of chained 2017 dollars, SAAR, twin of
+  FNEH@USECON) + Y001RX1Q020SBEA (real IPP, chained 2017 dollars, twin of FNPH) + CBIC1 (real change in private
+  inventories, chained 2017 dollars, twin of VH). Sum, log, linear trend fitted by least squares on 2015Q1-2019Q4,
+  100 x deviation from trend, minus its 2024Q4 value.
+- Real exchange rate (Appendix A): ALFRED vintage 2026-08-01, RTWEXBGS (real broad dollar index, monthly,
+  January 2006 = 100, twin of FXTWBDIC@USECON); quarterly average of months; 100 x log change from 2024Q4. The
+  model's Q_12 is the negative of this (Appendix A), so 100 x dlog Q_21 = this series.
+- No Haver series is typed in or used. No printed number of the paper is in code/.
+
+FILTERING (Section 6, eq. 20)
+- Model solved to first order around the steady state (2024Q4 = steady state). Linear responses are computed
+  by stacking 400 quarters with the steady state as end point.
+- Tariffs: perfectly anticipated in 2025Q1. Read of eq. 20 frozen: news innovations known in 2025Q1 set
+  log tau^x for 2025Q1 to 2026Q1 (horizons 0 to 4) equal to the data path; after 2026Q1 log tau decays at 0.95.
+  Shocks only to U.S. tariffs on RoW goods (tau_12); RoW tariffs stay at steady state.
+- MEI and UIP: unanticipated innovations in each quarter 2025Q1 to 2026Q1 (persistence 0.95), chosen quarter by
+  quarter so that model investment and Q_21 equal the data exactly (two targets, two shocks, exactly identified).
+- Model investment counterpart of I*: I_1 + sum_j (Is_1j - Mtilde_1j) (fixed investment plus inventory
+  investment, as the data series includes the change in private inventories; eq. 17), as a percent of
+  steady-state I_1. Alternative "I_only" reported only as a diagnostic after the result.
+- Decomposition: contributions of the tariff path, the MEI sequence and the UIP sequence add up (linear model).
+
+CHOICES THE PAPER LEAVES OPEN (also in out/choices.tsv; the code holds each as a named switch in code/settings.py)
+1. phi_B (bond holding cost) = 0.01, NOT PRINTED; round value chosen before any run.
+2. iota_1 (utilization curvature) = 1.0, NOT PRINTED; round value; iota_0 = steady-state r^k (u = 1).
+3. eps_w = 6: not printed; Table 1 says the wage Phillips curve slope is about 0.01 with kappa_w = 500.
+4. RoW home-bias weights: omega_21^x = (n1/n2) omega_12^x (balanced steady-state trade, b_bar = 0).
+5. UIP shock: printed D.4 makes xi_UIP scale phi_i (B - b_bar), which is zero in steady state, so the shock
+   would have no first-order effect and could not move the exchange rate. Frozen: (1 + phi (B - b_bar)) xi_UIP.
+6. Inventory adjustment cost: gamma_s applies to (Is/Is_ss - 1), i.e. each Is_ij normalised to 1 (eq. 11-12 use
+   levels whose units the paper does not give).
+7. Domestic-source demand conditions as printed (D.8, D.19, D.30 with Psi_ii = 0, no cross term).
+8. Utilization cost in the return to capital: D.5 as printed (no a(u) term); a(u)K in market clearing (D.33).
+9. Exports of the RoW valued as printed in D.36 (p_ii times output not absorbed at home).
+10. Steady-state tariffs zero (tau = 1).
+11. Taylor rule (D.40): log of four-quarter domestic (not CPI) inflation, as printed.
+
+TESTS THAT MUST FAIL WHEN THE CODE IS WRONG (test/run_tests.py)
+- steady state solves every equation; steady state gives imports near 15 percent of GDP, end-use shares near
+  one third, inventories near 1.5 months of use (Section 4, printed in words).
+- filtered model paths equal the data targets (investment, Q_21) and the tariff path equals 0.8 x data deviation,
+  each recomputed in the test from inputs/ with code of its own.
+- contributions add up to the total; the solution does not change when the horizon doubles.
+- tariff rates recomputed in the test from the raw Census files (value-weighted) and investment detrending
+  recomputed from the ALFRED files.
+- planted errors to try: tariff scale 1.0; unweighted mean of HS6 rates; trend window 2010-2019; UIP left out
+  of the decomposition; sign of the exchange-rate mapping flipped.
+
+ALREADY SEEN BEFORE THIS NOTE
+- The input series (tariffs by both sources, investment and dollar deviations) and the steady-state ratios
+  (imports 14.7 percent of GDP; shares 0.34, 0.30, 0.36; inventories 1.37 months). No model response to any
+  shock, no decomposition. The score's own reading of Figure 10 (about -10 at 2025Q4).
+
+ADDED AFTER THE FIRST RUN (29 December 2026, dated lines; nothing above changed)
+- The Census API returns the rows of a month in a different order at each request: the sha256 of the monthly
+  files differs between downloads while the content, sorted, is the same (checked for 2025-06). Results do not
+  depend on row order.
+- The tolerance of the add-up tests is 5e-6 because decomposition.csv keeps six decimals (first set at 1e-9).
+- (Second check, clock from `date`: Tue Dec 29 12:35:41 PST 2026; nothing above changed.) Choice 7 is replaced by full cost minimisation
+  (home purchases enter Psi_ij): the printed form breaks the price index the paper writes on page 18. Investment is
+  equipment + IPP without the change in inventories, model counterpart I only: this series reproduces the data line
+  of Figure 8. Both are fixes of errors found by the checker, not a search for a match; main number -15.223 -> -15.548,
+  runner-up -0.140 -> -0.435. The first version stays as switches (diagnostics.tsv).

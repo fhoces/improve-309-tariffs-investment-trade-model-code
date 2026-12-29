@@ -1,0 +1,16 @@
+Planted errors, each in its own copy of code/ and test/ (scratch/plant.sh), run before any check, 29 December 2026.
+Every planted error fails at least one test; the build itself passes all 15.
+- tariff scale 1.0 instead of 0.8: fails the three tariff-path tests
+- unweighted mean of HS6 rates instead of duties over values: fails "Census tariff rates value-weighted"
+- trend window 2010-2019 instead of 2015-2019: fails "model investment equals data I*"
+- UIP left out of the total: fails investment, exchange-rate and three add-up tests
+- exchange-rate sign flipped: fails "model Q_21 equals the dollar path"
+- first quarter of the tariff path dropped: fails the three tariff-path tests
+
+Second check, 29 December 2026 (each in its own copy, before and after the three tests it added):
+- sign of the forward term of the import adjustment cost flipped: passed the first 15 tests (main number -4.6); now fails the two price-index tests and the CPI test
+- tariff path applied one quarter late: fails the three tariff-path tests
+- aggregate imports as an unweighted mean of the three end uses: passed the first tests; now fails the four import-weight tests
+- materials tariff put on domestic instead of imported inventories: passed the first tests; now fails "tariff_tm lowers imports_m"
+- home-source condition as in the first version (no adjustment-cost term): fails the price-index and CPI tests
+- tariff scale 1.0: fails the three tariff-path tests
