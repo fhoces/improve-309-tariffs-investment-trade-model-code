@@ -5,8 +5,8 @@
 | Study | Tariffs, Investment, and the Missing Trade Collapse |
 | Authors | Francesco Ferrante, Andrea Prestipino, Andrea Raffo and Michael E. Waugh, 2026 |
 | Version used | NBER Working Paper 35630, August 2026, https://www.nber.org/papers/w35630 |
-| Census score before | 3 of 7: method described in detail (a calibrated open-economy model with tariffs, inventories and an investment boom tied to AI, its data sources in an appendix, shocks backed out from the data); no code or data published |
-| Census score after | 4 of 7: code of the model written from the paper, run end to end from public data; mark "our code of the model; two parameter values and the commercial series not printed" |
+| Census score before | 2 of 6: method described in detail (a calibrated open-economy model with tariffs, inventories and an investment boom tied to AI, its data sources in an appendix, shocks backed out from the data); no code or data published |
+| Census score after | 3 of 6: code of the model written from the paper, run end to end from public data; mark "our code of the model; two parameter values and the commercial series not printed" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 9.34 dollars at API list prices: 4.28 for the searches, the code and its checks and 5.06 for the second check and this repository |
