@@ -6,7 +6,7 @@
 | Authors | Francesco Ferrante, Andrea Prestipino, Andrea Raffo and Michael E. Waugh, 2026 |
 | Version used | NBER Working Paper 35630, August 2026, https://www.nber.org/papers/w35630 |
 | Census score before | 2 of 6: method described in detail (a calibrated open-economy model with tariffs, inventories and an investment boom tied to AI, its data sources in an appendix, shocks backed out from the data); no code or data published |
-| Census score after | 3 of 6: code of the model written from the paper, run end to end from public data; mark "our code of the model; two parameter values and the commercial series not printed" |
+| Census score after | 4 of 6 since 31 December 2026: the chain runs from public data to the end and misses the printed numbers, which is level 4; the two values that the paper does not print are filled in with round values set before any run. Before that date: 3 of 6: code of the model written from the paper, run end to end from public data; mark "our code of the model; two parameter values and the commercial series not printed" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 9.34 dollars at API list prices: 4.28 for the searches, the code and its checks and 5.06 for the second check and this repository |
@@ -69,3 +69,9 @@ Python 3.11 with numpy, scipy, pandas and openpyxl. From the folder `improved/`:
 ## Note of 29 December 2026: the 10 percent match rule
 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 3 of 6, does not change.
+
+## Note of 31 December 2026: the level of the study
+
+Some levels of the census changed on this date, after a second assessment of its studies. Nothing in the code or the results of this repository changed. The level with this improvement went from 3 to 4: the program runs from public data to the end and misses the printed numbers, which is level 4. The two parameter values that the paper does not print were filled in with round values before any run. The project lead decided that such a run counts as a run that misses. The result has not changed: it does not reproduce the paper's numbers. The note `improved/log/frozen.txt` keeps the level of its date, on the scale of 1 to 7 used until 29 December 2026.
+
+31 December 2026: as published 2 of 6, unchanged; with this improvement 3 to 4 of 6.

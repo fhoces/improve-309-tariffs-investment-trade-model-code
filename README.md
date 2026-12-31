@@ -4,6 +4,8 @@ NBER Working Paper 35630, August 2026.
 
 **What was improved, and how it was checked: see the report, [IMPROVEMENT-REPORT.md](IMPROVEMENT-REPORT.md).**
 
+**Level since 31 December 2026.** The study as published: 2 of 6. With this improvement: 4 of 6. The level with this improvement went from 3 to 4: the program runs from public data to the end and misses the printed numbers, which is level 4. See the note of that date at the end of the report.
+
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written from the paper
 by the census project, of the paper's one-sector two-country model (Section 3, Appendix D.1, Table 1), the fitting of the tariff, investment
 and exchange-rate shocks of Section 6, and the decomposition of imports of Figure 10. Two parameter values are not printed in the paper and
